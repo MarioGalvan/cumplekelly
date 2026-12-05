@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c2ae8" />
+  <title>Feliz Cumpleaños, Kelly Galvis 👑💜</title>
+  <style>
+    :root {
+      --pink-100: #ffe4f2;
+      --pink-300: #ff8cc6;
+      --pink-500: #ec4899;
+      --pink-600: #db2777;
+      --purple-500: #9333ea;
+      --purple-700: #6b21a8;
+      --purple-900: #3b0764;
+      --gold-300: #b45309;
+      --gold-400: #d97706;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --text-main: #3b0764;
+      --text-soft: #6b21a8;
+      --shadow-glow: 0 18px 42px rgba(190, 24, 93, 0.14), 0 6px 18px rgba(107, 33, 168, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fondo profesional rosa pastel ("Invitaciones") combinado con blanco y lavanda */
+    body {
+      background-color: #fff6fa;
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(255, 198, 224, 0.9) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.96) 0%, transparent 45%),
+        radial-gradient(circle at 80% 84%, rgba(249, 184, 217, 0.82) 0%, transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(233, 213, 255, 0.72) 0%, transparent 50%),
+        linear-gradient(135deg, #ffffff 0%, #ffe0ee 38%, #fff8fb 68%, #ffd1e6 100%);
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 36px;
+    }
+
+    /* Textura sutil de puntitos blancos y rosa */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(rgba(236, 72, 153, 0.13) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255, 255, 255, 0.9) 1.5px, transparent 1.5px);
+      background-size: 42px 42px, 64px 64px;
+      background-position: 0 0, 21px 32px;
+      opacity: 0.7;
+    }
+
+    /* Orbes luminosos rosa pastel, blanco y lavanda */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, #ffc2df, #f9a8d4);
+      top: -90px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #ffffff, #e9d5ff);
+      bottom: -110px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(251, 207, 232, 0.7));
+      top: 40%;
+      left: 52%;
+      opacity: 0.55;
+      animation-delay: -2.5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -18px) scale(1.1); }
+      100% { transform: translate(-18px, 24px) scale(1.16); }
+    }
+
+    /* Canvas de confetti y capa de corazones flotantes */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    #hearts-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      user-select: none;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(219, 39, 119, 0.35));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(1.15) rotate(var(--rot, 20deg));
+        opacity: 0;
+      }
+    }
+
+    /* ================= PORTADA / SOBRE DE REGALO ================= */
+    .cover-screen {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .cover-screen.is-hidden {
+      opacity: 0;
+      transform: scale(0.9) translateY(-18px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(59, 7, 100, 0.25);
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 18px rgba(59, 7, 100, 0.35);
+    }
+
+    .cover-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      margin-bottom: 30px;
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    /* Sobre 3D interactivo */
+    .envelope-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+      position: relative;
+      width: 280px;
+      height: 196px;
+      perspective: 1000px;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-btn:hover,
+    .envelope-btn:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .envelope-btn:active {
+      transform: scale(0.97);
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      inset: 14px 10px -10px;
+      background: rgba(59, 7, 100, 0.45);
+      filter: blur(18px);
+      border-radius: 20px;
+      z-index: 0;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fbcfe8, #e879f9 55%, #a855f7);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+      z-index: 1;
+      box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Carta asomándose dentro del sobre */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 132px;
+      background: linear-gradient(180deg, #ffffff, #fdf2f8);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(107, 33, 168, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      color: #7e22ce;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-letter-peek span {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .envelope-letter-peek small {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: #db2777;
+      font-weight: 600;
+    }
+
+    /* Bolsillo inferior y laterales del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.92), rgba(147, 51, 234, 0.92));
+      clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent);
+      clip-path: polygon(0 100%, 50% 56%, 100% 100%);
+    }
+
+    /* Solapa superior del sobre */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(160deg, #f472b6, #c026d3);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top: 2px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* Sello de corazón / regalo */
+    .wax-seal {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fb7185, #be185d);
+      border: 2.5px solid #fde68a;
+      box-shadow: 0 8px 20px rgba(131, 24, 67, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      z-index: 5;
+      animation: sealPulse 2s ease-in-out infinite;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.09); }
+    }
+
+    /* Estado abierto del sobre */
+    .envelope-btn.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .envelope-btn.is-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.4);
+      opacity: 0;
+    }
+
+    .envelope-btn.is-opening .envelope-letter-peek {
+      transform: translateY(-56px);
+    }
+
+    .tap-hint {
+      margin-top: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      animation: hintBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* ================= TARJETA PRINCIPAL ================= */
+    .card-experience {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 740px;
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-experience.is-active {
+      display: flex;
+      animation: cardEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(24px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-glow);
+      padding: 22px 18px;
+    }
+
+    @media (min-width: 600px) {
+      .glass-panel {
+        padding: 30px 32px;
+      }
+    }
+
+    /* Encabezado festivo */
+    .hero-panel {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crown-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(244, 114, 182, 0.35));
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(88, 28, 135, 0.28);
+      animation: fadeScaleIn 0.8s ease both;
+    }
+
+    /* Retrato principal de Kelly con su coronita dorada */
+    .queen-portrait-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      margin: 22px auto 14px;
+      animation: fadeScaleIn 0.85s ease both;
+    }
+
+    .queen-crown-top {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-4deg);
+      z-index: 3;
+      filter: drop-shadow(0 6px 12px rgba(251, 191, 36, 0.55));
+      animation: crownFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes crownFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-4deg); }
+      50% { transform: translateX(-50%) translateY(-5px) rotate(3deg); }
+    }
+
+    .queen-ring {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #fde68a, #f472b6, #a855f7, #fde68a);
+      box-shadow: 0 0 32px rgba(236, 72, 153, 0.55), 0 14px 30px rgba(24, 5, 44, 0.5);
+    }
+
+    .queen-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-300);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 16px rgba(59, 7, 100, 0.35);
+    }
+
+    .hero-nicknames {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.88);
+    }
+
+    .pill-tag.is-visible {
+      animation: fadeScaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* ================= REPRODUCTOR DE AUDIO ================= */
+    .audio-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .audio-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, #f472b6, #9333ea);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(107, 33, 168, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .play-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-status {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 20px;
+      padding-right: 4px;
+    }
+
+    .eq-bar {
+      width: 3.5px;
+      height: 6px;
+      border-radius: 4px;
+      background: var(--gold-300);
+      transition: height 0.2s ease;
+    }
+
+    .eq-bars.is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .eq-bars.is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+    .eq-bars.is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.3s infinite; }
+    .eq-bars.is-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out 0.1s infinite; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 20px; }
+    }
+
+    .audio-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .audio-range {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .audio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #ec4899;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ================= MENSAJE CON REVELADO ESCALONADO ================= */
+    .message-panel {
+      position: relative;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-300);
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.04rem, 3.8vw, 1.18rem);
+      line-height: 1.72;
+      color: #fff;
+    }
+
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: 12px;
+    }
+
+    .reveal-line.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-line.greeting {
+      font-size: clamp(1.22rem, 4.4vw, 1.42rem);
+      font-weight: 700;
+      color: var(--pink-100);
+    }
+
+    .reveal-line.love-close {
+      font-size: clamp(1.3rem, 5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--gold-300);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .signature-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .signature-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ================= GUIÑOS ORIGINALES (SHREK, FIONA, MARIO BROS) ================= */
+    .easter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .easter-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .easter-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .easter-card.is-visible {
+      animation: fadeScaleIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .easter-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .easter-photo {
+      width: 100%;
+      height: 155px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 22px rgba(59, 7, 100, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .easter-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .easter-photo.photo-contain {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .easter-photo.photo-contain img {
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(15, 5, 30, 0.48));
+    }
+
+    .easter-card.card-shrek {
+      background: linear-gradient(155deg, rgba(132, 204, 22, 0.25), rgba(77, 124, 15, 0.34));
+      border-color: rgba(190, 242, 100, 0.6);
+      box-shadow: 0 10px 24px rgba(54, 83, 20, 0.3);
+    }
+
+    .easter-card.card-shrek:hover {
+      background: linear-gradient(155deg, rgba(132, 204, 22, 0.35), rgba(77, 124, 15, 0.44));
+    }
+
+    .easter-card.card-shrek h3 {
+      color: #ecfccb;
+    }
+
+    .easter-card.card-princess {
+      background: linear-gradient(155deg, rgba(249, 168, 212, 0.24), rgba(56, 189, 248, 0.2));
+      border-color: rgba(251, 207, 232, 0.58);
+      box-shadow: 0 10px 24px rgba(131, 24, 67, 0.26);
+    }
+
+    .easter-card.card-princess h3 {
+      color: #fdf2f8;
+    }
+
+    .easter-card.card-mario {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 24px;
+      background: linear-gradient(165deg, rgba(56, 189, 248, 0.25), rgba(37, 99, 235, 0.26) 58%, rgba(239, 68, 68, 0.26));
+      border-color: rgba(250, 204, 21, 0.58);
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.28);
+    }
+
+    /* Plataforma sutil de ladrillitos terracota inspirada en la referencia */
+    .easter-card.card-mario::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 11px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #c2410c 0px,
+          #c2410c 16px,
+          #431407 16px,
+          #431407 18px
+        );
+      border-top: 2px solid #7c2d12;
+      opacity: 0.9;
+    }
+
+    .icon-shrek {
+      background: linear-gradient(135deg, #bef264, #84cc16 55%, #4d7c0f);
+      border: 2px solid rgba(236, 252, 203, 0.85);
+      box-shadow: 0 10px 24px rgba(77, 124, 15, 0.45);
+    }
+
+    .icon-princess {
+      background: linear-gradient(135deg, #f9a8d4, #ec4899 60%, #38bdf8);
+      border: 2px solid rgba(253, 230, 138, 0.85);
+    }
+
+    .icon-mario {
+      background: linear-gradient(135deg, #38bdf8, #ef4444 65%, #2563eb);
+      border: 2px solid #facc15;
+    }
+
+    /* Detalle de libro de cuentos en la carta principal */
+    .storybook-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.24), rgba(253, 230, 138, 0.14));
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    .easter-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .easter-card p {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-soft);
+    }
+
+    /* ================= GALERÍA DE 4 FOTOS ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      aspect-ratio: 3 / 4;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(59, 7, 100, 0.3);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame.is-visible {
+      animation: fadeScaleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(59, 7, 100, 0.82));
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Marcador decorativo rosa/morado si la foto no carga */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.55), rgba(126, 34, 206, 0.72));
+      color: #fff;
+    }
+
+    .photo-placeholder .ph-emoji {
+      font-size: 2.3rem;
+      filter: drop-shadow(0 4px 10px rgba(59, 7, 100, 0.35));
+    }
+
+    .photo-placeholder .ph-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .photo-placeholder .ph-sub {
+      font-size: 0.78rem;
+      color: var(--pink-100);
+    }
+
+    /* ================= CAJITAS SORPRESA INTERACTIVAS ================= */
+    .surprises-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .surprises-header .section-label {
+      margin-bottom: 0;
+    }
+
+    .surprise-counter {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--gold-300);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 500px) {
+      .gifts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 680px) {
+      .gifts-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gift-box {
+      position: relative;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 18px 14px;
+      min-height: 150px;
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.25), rgba(147, 51, 234, 0.3));
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: inherit;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.35s ease;
+      overflow: hidden;
+    }
+
+    .gift-box.theme-green {
+      background: linear-gradient(145deg, rgba(74, 222, 128, 0.24), rgba(21, 128, 61, 0.32));
+      border-color: rgba(134, 239, 172, 0.52);
+    }
+
+    .gift-box.theme-gold {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(225, 29, 72, 0.28));
+      border-color: rgba(253, 230, 138, 0.5);
+    }
+
+    .gift-box.is-visible {
+      animation: fadeScaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .gift-box:not(.is-opened):hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(59, 7, 100, 0.35);
+    }
+
+    .gift-closed {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.25s ease, transform 0.3s ease;
+    }
+
+    .gift-emoji-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      box-shadow: 0 6px 16px rgba(59, 7, 100, 0.24);
+      animation: giftWiggle 2.8s ease-in-out infinite;
+    }
+
+    .gift-box:nth-child(2n) .gift-emoji-wrap {
+      animation-delay: 0.6s;
+    }
+
+    @keyframes giftWiggle {
+      0%, 80%, 100% { transform: rotate(0deg) scale(1); }
+      85% { transform: rotate(-7deg) scale(1.06); }
+      92% { transform: rotate(7deg) scale(1.06); }
+    }
+
+    .gift-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .gift-tap {
+      font-size: 0.74rem;
+      color: var(--pink-100);
+      opacity: 0.9;
+    }
+
+    .gift-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gift-box.is-opened {
+      cursor: default;
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(253, 230, 138, 0.7);
+      box-shadow: 0 10px 24px rgba(59, 7, 100, 0.3);
+    }
+
+    .gift-box.theme-green.is-opened {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.3), rgba(21, 128, 61, 0.34));
+      border-color: rgba(187, 247, 208, 0.78);
+    }
+
+    .gift-box.is-opened .gift-closed {
+      display: none;
+    }
+
+    .gift-box.is-opened .gift-content {
+      display: flex;
+      animation: popReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.75) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .gift-content-icon {
+      font-size: 1.65rem;
+    }
+
+    .gift-content h4 {
+      font-size: 0.92rem;
+      color: var(--gold-300);
+    }
+
+    .gift-box.theme-green .gift-content h4 {
+      color: #dcfce7;
+    }
+
+    .gift-content p {
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: var(--text-soft);
+    }
+
+    /* Lightbox para ampliar fotos */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 5, 44, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      animation: fadeScaleIn 0.25s ease forwards;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= PIE Y BOTÓN "VER DE NUEVO" ================= */
+    .footer-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0 12px;
+      text-align: center;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(147, 51, 234, 0.9));
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(59, 7, 100, 0.4);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(59, 7, 100, 0.5);
+    }
+
+    .reset-btn:active {
+      transform: scale(0.97);
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    /* Ajustes de contraste editorial para el fondo rosa pastel + blanco */
+    .cover-badge {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #9d174d;
+      box-shadow: 0 8px 22px rgba(190, 24, 93, 0.14);
+    }
+
+    .cover-title, .hero-name {
+      color: #4c1d95;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    .tap-hint {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(236, 72, 153, 0.4);
+      color: #9d174d;
+      box-shadow: 0 8px 20px rgba(190, 24, 93, 0.14);
+    }
+
+    .hero-kicker, .section-label {
+      color: #db2777;
+    }
+
+    .pill-tag {
+      background: rgba(253, 242, 248, 0.92);
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #7e22ce;
+    }
+
+    .eq-bar {
+      background: #ec4899;
+    }
+
+    .audio-range {
+      background: rgba(219, 39, 119, 0.18);
+    }
+
+    .storybook-ribbon {
+      background: linear-gradient(135deg, #fff1f2, #fdf2f8);
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #9d174d;
+    }
+
+    .letter-body {
+      color: #3b0764;
+    }
+
+    .reveal-line.greeting {
+      color: #be185d;
+    }
+
+    .reveal-line.love-close {
+      color: #db2777;
+    }
+
+    .signature-box {
+      border-top-color: rgba(236, 72, 153, 0.25);
+    }
+
+    .signature-name {
+      color: #4c1d95;
+    }
+
+    .easter-card {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(244, 114, 182, 0.35);
+    }
+
+    .easter-card h3 {
+      color: #4c1d95;
+    }
+
+    .easter-card.card-shrek {
+      background: linear-gradient(155deg, rgba(236, 252, 203, 0.82), rgba(220, 252, 231, 0.75));
+      border-color: rgba(132, 204, 22, 0.55);
+    }
+
+    .easter-card.card-shrek h3 {
+      color: #365314;
+    }
+
+    .easter-card.card-shrek p {
+      color: #3f6212;
+    }
+
+    .easter-card.card-princess {
+      background: linear-gradient(155deg, rgba(253, 242, 248, 0.9), rgba(243, 232, 255, 0.85));
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+
+    .easter-card.card-princess h3 {
+      color: #9d174d;
+    }
+
+    .easter-card.card-mario {
+      background: linear-gradient(165deg, rgba(239, 246, 255, 0.9), rgba(254, 242, 242, 0.88));
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .surprise-counter {
+      background: #fdf2f8;
+      border-color: rgba(236, 72, 153, 0.38);
+      color: #be185d;
+    }
+
+    .gift-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(253, 242, 248, 0.9));
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #4c1d95;
+      box-shadow: 0 8px 22px rgba(190, 24, 93, 0.1);
+    }
+
+    .gift-box.theme-green {
+      background: linear-gradient(145deg, rgba(247, 254, 231, 0.95), rgba(220, 252, 231, 0.9));
+      border-color: rgba(132, 204, 22, 0.5);
+    }
+
+    .gift-box.theme-gold {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.95), rgba(254, 242, 242, 0.9));
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .gift-emoji-wrap {
+      background: linear-gradient(135deg, #ffe4f2, #ffffff);
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+
+    .gift-tap {
+      color: #db2777;
+    }
+
+    .gift-box.is-opened {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #ec4899;
+    }
+
+    .gift-content h4 {
+      color: #be185d;
+    }
+
+    .gift-box.theme-green .gift-content h4 {
+      color: #365314;
+    }
+
+    .gift-box.theme-green.is-opened {
+      background: linear-gradient(145deg, #f7fee7, #ecfccb);
+      border-color: #65a30d;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <div id="hearts-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- PORTADA TIPO SOBRE / REGALO -->
+  <section id="cover-screen" class="cover-screen" aria-label="Portada de regalo de cumpleaños">
+    <div class="cover-badge">
+      <span>🎁</span>
+      <span>Para Kelly Galvis · Feliz Cumpleaños</span>
+    </div>
+
+    <h1 class="cover-title">Un regalo para mi princesa pitch 👑</h1>
+    <p class="cover-subtitle">
+      De Mario Montero, con todo mi amor para mi motivación diaria y mi arquitectura más desafiante.
+    </p>
+
+    <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Toca para abrir tu regalo de cumpleaños">
+      <div class="envelope-shadow"></div>
+      <div class="envelope-body">
+        <div class="envelope-letter-peek">
+          <span>Para: Fiona 💜</span>
+          <small>Toca para descubrir tu sorpresa</small>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+      </div>
+      <div class="wax-seal" aria-hidden="true">💖</div>
+    </button>
+
+    <div class="tap-hint" aria-hidden="true">
+      <span>✨</span>
+      <span>Toca el sobre para abrir</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA PRINCIPAL DE LA TARJETA -->
+  <main id="card-experience" class="card-experience" aria-live="polite">
+    <!-- Encabezado -->
+    <header class="glass-panel hero-panel">
+      <div class="queen-portrait-wrap">
+        <div class="queen-crown-top" aria-hidden="true">
+          <svg width="52" height="42" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 31L3 11L15.5 20L24 6L32.5 20L45 11L42 31H6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="6" y="33" width="36" height="4.5" rx="2.25" fill="#EAB308" stroke="#FFFFFF" stroke-width="1.4"/>
+            <circle cx="24" cy="22" r="3.4" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.3"/>
+            <circle cx="24" cy="5" r="2.5" fill="#FFFBEB"/>
+            <circle cx="3" cy="10" r="2" fill="#FBCFE8"/>
+            <circle cx="45" cy="10" r="2" fill="#FBCFE8"/>
+          </svg>
+        </div>
+        <div class="queen-ring">
+          <img src="foto1.jpg" alt="Kelly Galvis, mi princesa pitch" />
+        </div>
+      </div>
+      <p class="hero-kicker">¡Feliz Cumpleaños, Amor!</p>
+      <h2 class="hero-name">Kelly Galvis 💜</h2>
+      <div class="hero-nicknames">
+        <span class="pill-tag" data-delay="120">👑 Princesa pitch</span>
+        <span class="pill-tag" data-delay="240">💚 Mi Fiona perfecta</span>
+        <span class="pill-tag" data-delay="360">✨ Mi motivación diaria</span>
+        <span class="pill-tag" data-delay="480">🏛️ Mi arquitectura más desafiante</span>
+      </div>
+    </header>
+
+    <!-- Reproductor de audio propio -->
+    <section class="glass-panel audio-panel" aria-label="Reproductor de canción">
+      <div class="audio-top">
+        <button id="play-pause-btn" class="play-btn" type="button" aria-label="Reproducir o pausar canción">
+          <svg id="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.86-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
+          </svg>
+          <svg id="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+            <rect x="6" y="4" width="4.5" height="16" rx="1.5"/>
+            <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/>
+          </svg>
+        </button>
+        <div class="audio-meta">
+          <div class="audio-title">🎵 Nuestra Canción de Cumpleaños</div>
+          <div id="audio-status" class="audio-status">Listo para reproducir</div>
+        </div>
+        <div id="eq-bars" class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+      <div class="audio-progress-wrap">
+        <span id="time-current">0:00</span>
+        <input id="audio-seek" class="audio-range" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción" />
+        <span id="time-duration">0:00</span>
+      </div>
+      <audio id="bg-audio" preload="metadata">
+        <source src="cancion.mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <!-- Mensaje principal con revelado escalonado -->
+    <article class="glass-panel message-panel" aria-label="Carta de cumpleaños">
+      <div class="section-label">
+        <span>💌</span>
+        <span>De mi corazón para el tuyo</span>
+      </div>
+      <div>
+        <span class="storybook-ribbon">📖 Capítulo I: Del "como si esas cosas pasaran" a nuestro felices para siempre</span>
+      </div>
+      <div class="letter-body">
+        <p class="reveal-line greeting" data-step="1">Querida princesa pitch,</p>
+        <p class="reveal-line" data-step="2">
+          Desde que llegaste a mi vida, he podido recibir de ti siempre un amor sincero,
+          sin remordimiento, sin medida, de ese amor que la biblia menciona y que parece
+          sacado de cuentos de felices para siempre; algo asi como Shrek era yo cuando decia
+          'ah si, como si esas cosas pasaran'.
+        </p>
+        <p class="reveal-line" data-step="3">
+          Gracias por amarme sinceramente, a pesar de mi.
+        </p>
+        <p class="reveal-line" data-step="4">
+          Si, a veces soy un Shrek, pero eres la Fiona perfecta de esta historia,
+          y la pitch que amo como un Mario Bros.
+        </p>
+        <p class="reveal-line love-close" data-step="5">Te Amo!!</p>
+      </div>
+      <div class="signature-box reveal-line" data-step="6">
+        <span class="signature-name">Con todo mi amor, Mario Montero.</span>
+        <span>💜✨👑</span>
+      </div>
+    </article>
+
+    <!-- Guiños originales a Shrek, Fiona y Mario Bros -->
+    <section class="glass-panel" aria-label="Nuestros guiños especiales">
+      <div class="section-label">
+        <span>💚</span>
+        <span>Nuestra propia historia</span>
+      </div>
+      <div class="easter-grid">
+        <div class="easter-card card-shrek" data-delay="150">
+          <div class="easter-photo photo-contain">
+            <img src="shrek_fiona.png" alt="Shrek y Fiona juntos" loading="lazy" />
+          </div>
+          <h3>Shrek &amp; Fiona Amándose 💚</h3>
+          <p>A veces soy un Shrek, pero tú eres la Fiona perfecta de esta historia de felices para siempre.</p>
+        </div>
+
+        <div class="easter-card card-princess" data-delay="280">
+          <div class="easter-photo">
+            <img src="shrek_libro.jpg" alt="Ay si, como si esas cosas pasaran" loading="lazy" />
+          </div>
+          <h3>Nuestro Cuento Real 📖</h3>
+          <p>"Ah sí, como si esas cosas pasaran"… hasta que llegaste tú y lo hiciste realidad para mí.</p>
+        </div>
+
+        <div class="easter-card card-mario" data-delay="410">
+          <div class="easter-photo photo-contain">
+            <img src="mario_peach.png" alt="Princesa Pitch y Mario Bros" loading="lazy" />
+          </div>
+          <h3>Princesa Pitch &amp; Mario ⭐</h3>
+          <p>Eres la pitch que amo como un Mario Bros: mi motivación diaria y mi arquitectura más desafiante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de 4 fotos -->
+    <section class="glass-panel" aria-label="Galería de recuerdos">
+      <div class="section-label">
+        <span>📸</span>
+        <span>Nuestros momentos favoritos</span>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <figure class="photo-frame" data-delay="150" data-caption="Mi princesa radiante 💖">
+          <img src="foto1.jpg" alt="Kelly Galvis sonriendo" loading="lazy" />
+          <figcaption class="photo-caption">Mi princesa radiante 💖</figcaption>
+        </figure>
+        <figure class="photo-frame" data-delay="260" data-caption="Juntos en la cima 💜">
+          <img src="foto2.jpg" alt="Kelly y Mario juntos en Machu Picchu" loading="lazy" />
+          <figcaption class="photo-caption">Juntos en la cima 💜</figcaption>
+        </figure>
+        <figure class="photo-frame" data-delay="370" data-caption="Aventura en Tambomachay ✨">
+          <img src="foto3.jpg" alt="Kelly Galvis en Tambomachay" loading="lazy" />
+          <figcaption class="photo-caption">Aventura en Tambomachay ✨</figcaption>
+        </figure>
+        <figure class="photo-frame" data-delay="480" data-caption="Mi motivación diaria 🌸">
+          <img src="foto4.jpg" alt="Kelly Galvis con vestido de flores" loading="lazy" />
+          <figcaption class="photo-caption">Mi motivación diaria 🌸</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Mensajitos Secretos Interactivos -->
+    <section class="glass-panel" aria-label="Mensajitos secretos para Kelly">
+      <div class="surprises-header">
+        <div class="section-label">
+          <span>🤫</span>
+          <span>Mensajitos secretos para ti</span>
+        </div>
+        <span id="surprise-counter" class="surprise-counter">0 de 6 revelados</span>
+      </div>
+      <div class="gifts-grid" id="gifts-grid">
+        <button class="gift-box" type="button" data-delay="120" aria-label="Revelar mensajito secreto 1">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">🤫</div>
+            <span class="gift-label">Mensajito #1</span>
+            <span class="gift-tap">Toca para leerlo ✨</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">🤗💖</span>
+            <h4>Mi Motivación Diaria</h4>
+            <p>No importa lo pesado que sea el día, pensarte siempre me recarga el alma y me saca una sonrisa.</p>
+          </div>
+        </button>
+
+        <button class="gift-box theme-green" type="button" data-delay="210" aria-label="Revelar mensajito secreto 2">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">💚</div>
+            <span class="gift-label">Mensajito #2</span>
+            <span class="gift-tap">Toca para leerlo 💌</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">💚🏰</span>
+            <h4>Tu Shrek Enamorado</h4>
+            <p>Aunque a veces sea un Shrek gruñón, contigo aprendí que los finales felices sí existen.</p>
+          </div>
+        </button>
+
+        <button class="gift-box" type="button" data-delay="300" aria-label="Revelar mensajito secreto 3">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">👑</div>
+            <span class="gift-label">Mensajito #3</span>
+            <span class="gift-tap">Toca para leerlo 🌸</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">👑💜</span>
+            <h4>Mi Princesa Pitch</h4>
+            <p>Eres mi arquitectura más desafiante, pero también el diseño más perfecto que Dios puso en mi vida.</p>
+          </div>
+        </button>
+
+        <button class="gift-box theme-gold" type="button" data-delay="390" aria-label="Revelar mensajito secreto 4">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">⭐</div>
+            <span class="gift-label">Mensajito #4</span>
+            <span class="gift-tap">Toca para leerlo 🎮</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">⭐❤️</span>
+            <h4>Secreto de Mario Bros</h4>
+            <p>Saltaría mil mundos y obstáculos solo para rescatar una sonrisa tuya todos los días.</p>
+          </div>
+        </button>
+
+        <button class="gift-box" type="button" data-delay="480" aria-label="Revelar mensajito secreto 5">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">🎂</div>
+            <span class="gift-label">Mensajito #5</span>
+            <span class="gift-tap">Toca para leerlo 🕯️</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">✨🎂</span>
+            <h4>Mi Deseo Para Ti</h4>
+            <p>Que cada sueño que guardas en tu corazón se cumpla, y yo pueda celebrarlo siempre a tu lado.</p>
+          </div>
+        </button>
+
+        <button class="gift-box theme-green" type="button" data-delay="570" aria-label="Revelar mensajito secreto 6">
+          <div class="gift-closed">
+            <div class="gift-emoji-wrap" aria-hidden="true">🔐</div>
+            <span class="gift-label">Mensajito #6</span>
+            <span class="gift-tap">Toca para leerlo 💫</span>
+          </div>
+          <div class="gift-content">
+            <span class="gift-content-icon" aria-hidden="true">💍💜</span>
+            <h4>La Verdad Más Bonita</h4>
+            <p>Cada día te vuelvo a elegir sin dudarlo. ¡Feliz cumpleaños, Kelly, te amo con todo mi ser!</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Botón Ver de nuevo -->
+    <footer class="footer-actions">
+      <button id="reset-btn" class="reset-btn" type="button">
+        <span>🔄</span>
+        <span>Ver de nuevo</span>
+      </button>
+      <p class="footer-note">Hecho con todo mi amor para Kelly Galvis · Feliz Cumpleaños 🎂💜</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox para ver foto en grande -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar foto">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const coverScreen = document.getElementById("cover-screen");
+      const openBtn = document.getElementById("open-envelope-btn");
+      const cardExperience = document.getElementById("card-experience");
+      const resetBtn = document.getElementById("reset-btn");
+
+      const audio = document.getElementById("bg-audio");
+      const playPauseBtn = document.getElementById("play-pause-btn");
+      const iconPlay = document.getElementById("icon-play");
+      const iconPause = document.getElementById("icon-pause");
+      const eqBars = document.getElementById("eq-bars");
+      const audioStatus = document.getElementById("audio-status");
+      const audioSeek = document.getElementById("audio-seek");
+      const timeCurrent = document.getElementById("time-current");
+      const timeDuration = document.getElementById("time-duration");
+
+      const heartsLayer = document.getElementById("hearts-layer");
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxClose = document.getElementById("lightbox-close");
+      const giftBoxes = document.querySelectorAll(".gift-box");
+      const surpriseCounter = document.getElementById("surprise-counter");
+
+      let revealTimers = [];
+      let heartInterval = null;
+      let confettiParticles = [];
+      let confettiAnimId = null;
+      let audioAvailable = true;
+
+      /* ================= CONFETTI EN CANVAS ================= */
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      const confettiColors = [
+        "#ff4da6", "#f472b6", "#c084fc", "#9333ea",
+        "#fde68a", "#ffffff", "#fb7185"
+      ];
+
+      function launchConfetti(count = 120) {
+        confettiParticles = [];
+        for (let i = 0; i < count; i++) {
+          confettiParticles.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.4,
+            w: 7 + Math.random() * 7,
+            h: 5 + Math.random() * 8,
+            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+            vx: (Math.random() - 0.5) * 4.5,
+            vy: 2.5 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            opacity: 0.95
+          });
+        }
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+
+        for (let i = 0; i < confettiParticles.length; i++) {
+          const p = confettiParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.rot += p.vRot;
+          if (p.y > canvas.height * 0.75) {
+            p.opacity -= 0.015;
+          }
+
+          if (p.opacity > 0 && p.y < canvas.height + 40) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+
+        if (alive) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+
+      /* ================= CORAZONES FLOTANTES ================= */
+      const heartSymbols = ["💖", "💜", "💗", "💕", "✨"];
+
+      function spawnHeart() {
+        const el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        el.style.left = Math.random() * 96 + "vw";
+        el.style.fontSize = (14 + Math.random() * 18) + "px";
+        const duration = 5.5 + Math.random() * 5;
+        el.style.animationDuration = duration + "s";
+        el.style.setProperty("--drift", ((Math.random() - 0.5) * 80) + "px");
+        el.style.setProperty("--rot", ((Math.random() - 0.5) * 50) + "deg");
+        heartsLayer.appendChild(el);
+
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, duration * 1000 + 200);
+      }
+
+      function startHearts() {
+        stopHearts();
+        for (let i = 0; i < 6; i++) {
+          setTimeout(spawnHeart, i * 240);
+        }
+        heartInterval = setInterval(spawnHeart, 750);
+      }
+
+      function stopHearts() {
+        if (heartInterval) {
+          clearInterval(heartInterval);
+          heartInterval = null;
+        }
+        heartsLayer.innerHTML = "";
+      }
+
+      /* ================= REPRODUCTOR DE AUDIO ================= */
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function updatePlayUI(isPlaying) {
+        iconPlay.style.display = isPlaying ? "none" : "block";
+        iconPause.style.display = isPlaying ? "block" : "none";
+        if (isPlaying) {
+          eqBars.classList.add("is-playing");
+          audioStatus.textContent = "Reproduciendo nuestra canción 🎶";
+        } else {
+          eqBars.classList.remove("is-playing");
+          if (audioAvailable) {
+            audioStatus.textContent = audio.currentTime > 0 ? "En pausa" : "Listo para reproducir";
+          }
+        }
+      }
+
+      function tryPlayAudio() {
+        if (!audioAvailable) return;
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            updatePlayUI(true);
+          }).catch(() => {
+            updatePlayUI(false);
+            audioStatus.textContent = "Toca ▶ para escuchar nuestra canción";
+          });
+        }
+      }
+
+      playPauseBtn.addEventListener("click", () => {
+        if (!audioAvailable) return;
+        if (audio.paused) {
+          tryPlayAudio();
+        } else {
+          audio.pause();
+          updatePlayUI(false);
+        }
+      });
+
+      audio.addEventListener("loadedmetadata", () => {
+        timeDuration.textContent = formatTime(audio.duration);
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (audio.duration) {
+          audioSeek.value = (audio.currentTime / audio.duration) * 100;
+          timeCurrent.textContent = formatTime(audio.currentTime);
+        }
+      });
+
+      audio.addEventListener("ended", () => {
+        updatePlayUI(false);
+        audioSeek.value = 0;
+        timeCurrent.textContent = "0:00";
+      });
+
+      audio.addEventListener("error", () => {
+        audioAvailable = false;
+        updatePlayUI(false);
+        audioStatus.textContent = "Agrega cancion.mp3 junto al index.html 🎵";
+      }, true);
+
+      audioSeek.addEventListener("input", () => {
+        if (audio.duration) {
+          audio.currentTime = (audioSeek.value / 100) * audio.duration;
+        }
+      });
+
+      /* ================= GALERÍA Y MARCADOR DECORATIVO ================= */
+      const photoFrames = document.querySelectorAll(".photo-frame");
+      photoFrames.forEach((frame, idx) => {
+        const img = frame.querySelector("img");
+        const captionText = frame.getAttribute("data-caption") || "";
+
+        img.addEventListener("error", () => {
+          frame.innerHTML = `
+            <div class="photo-placeholder">
+              <span class="ph-emoji">${idx === 0 ? "👑" : idx === 1 ? "💜" : "🌸"}</span>
+              <span class="ph-title">Foto ${idx + 1}</span>
+              <span class="ph-sub">${captionText}</span>
+            </div>
+          `;
+        });
+
+        frame.addEventListener("click", () => {
+          const currentImg = frame.querySelector("img");
+          if (currentImg && currentImg.complete && currentImg.naturalWidth > 0) {
+            lightboxImg.src = currentImg.src;
+            lightboxImg.alt = currentImg.alt;
+            lightbox.classList.add("is-open");
+          }
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightboxImg.src = "";
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* ================= MENSAJITOS SECRETOS ================= */
+      function updateSurpriseCounter() {
+        const openedCount = document.querySelectorAll(".gift-box.is-opened").length;
+        if (openedCount === giftBoxes.length) {
+          surpriseCounter.textContent = "¡Todos revelados! 💌💜";
+        } else {
+          surpriseCounter.textContent = openedCount + " de " + giftBoxes.length + " revelados";
+        }
+      }
+
+      giftBoxes.forEach((box) => {
+        box.addEventListener("click", () => {
+          if (box.classList.contains("is-opened")) return;
+          box.classList.add("is-opened");
+          updateSurpriseCounter();
+          const openedCount = document.querySelectorAll(".gift-box.is-opened").length;
+          launchConfetti(openedCount === giftBoxes.length ? 140 : 45);
+        });
+      });
+
+      /* ================= REVELADO ESCALONADO Y CICLO DE VIDA ================= */
+      function clearRevealTimers() {
+        revealTimers.forEach((id) => clearTimeout(id));
+        revealTimers = [];
+      }
+
+      function startCardAnimations() {
+        clearRevealTimers();
+
+        // Revelado escalonado del mensaje
+        const lines = document.querySelectorAll(".reveal-line");
+        lines.forEach((line, index) => {
+          const t = setTimeout(() => {
+            line.classList.add("is-visible");
+          }, 350 + index * 650);
+          revealTimers.push(t);
+        });
+
+        // Etiquetas, guiños y galería con fade + scale
+        const delayedItems = document.querySelectorAll("[data-delay]");
+        delayedItems.forEach((el) => {
+          const delay = parseInt(el.getAttribute("data-delay"), 10) || 0;
+          const t = setTimeout(() => {
+            el.classList.add("is-visible");
+          }, delay);
+          revealTimers.push(t);
+        });
+      }
+
+      function openExperience() {
+        if (openBtn.classList.contains("is-opening")) return;
+        openBtn.classList.add("is-opening");
+
+        launchConfetti(130);
+        startHearts();
+        tryPlayAudio();
+
+        const transitionTimer = setTimeout(() => {
+          coverScreen.classList.add("is-hidden");
+          cardExperience.classList.add("is-active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          startCardAnimations();
+        }, 580);
+        revealTimers.push(transitionTimer);
+      }
+
+      function resetExperience() {
+        clearRevealTimers();
+        stopHearts();
+        closeLightbox();
+
+        // Reiniciar audio
+        audio.pause();
+        audio.currentTime = 0;
+        audioSeek.value = 0;
+        timeCurrent.textContent = "0:00";
+        updatePlayUI(false);
+
+        // Limpiar confetti
+        confettiParticles = [];
+        if (confettiAnimId) {
+          cancelAnimationFrame(confettiAnimId);
+          confettiAnimId = null;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Ocultar tarjeta y reiniciar clases animadas
+        cardExperience.classList.remove("is-active");
+        document.querySelectorAll(".reveal-line, [data-delay]").forEach((el) => {
+          el.classList.remove("is-visible");
+        });
+        giftBoxes.forEach((box) => {
+          box.classList.remove("is-opened");
+        });
+        updateSurpriseCounter();
+
+        // Restaurar portada del sobre
+        openBtn.classList.remove("is-opening");
+        coverScreen.classList.remove("is-hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      openBtn.addEventListener("click", openExperience);
+      resetBtn.addEventListener("click", resetExperience);
+
+      // Corazones suaves iniciales en la portada
+      startHearts();
+    })();
+  </script>
+</body>
+</html>
